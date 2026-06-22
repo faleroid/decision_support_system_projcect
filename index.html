@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPK Platform Digital Marketing — Ayam Geprek Bakar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Display:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue-50:  #e8f0fe;
+  --blue-500: #1a73e8;
+  --blue-600: #1765cc;
+  --green-50: #e6f4ea;
+  --green-500:#34a853;
+  --green-600:#137333;
+  --yellow-50:#fef9e7;
+  --yellow-500:#f9ab00;
+  --red-50:   #fce8e6;
+  --red-500:  #ea4335;
+  --grey-50:  #f8f9fa;
+  --grey-100: #f1f3f4;
+  --grey-200: #e8eaed;
+  --grey-600: #80868b;
+  --grey-700: #5f6368;
+  --grey-900: #202124;
+  --white:    #ffffff;
+
+  --font-display: 'Google Sans Display','Google Sans',Roboto,sans-serif;
+  --font-body:    'Google Sans',Roboto,sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-1: 0 1px 2px rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
+  --shadow-2: 0 1px 2px rgba(60,64,67,.3), 0 2px 6px 2px rgba(60,64,67,.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--grey-900);
+  background: var(--grey-50);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Topbar ── */
+.topbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--grey-200);
+  position: sticky; top: 0; z-index: 100;
+}
+.topbar-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.brand-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--grey-900);
+}
+.topbar-divider { width: 1px; height: 22px; background: var(--grey-200); margin: 0 4px; }
+.topbar-tagline { font-size: 13px; color: var(--grey-600); }
+
+/* ── Hero ── */
+.hero {
+  background: var(--white);
+  border-bottom: 1px solid var(--grey-200);
+  padding: 40px 24px 36px;
+}
+.hero-inner { max-width: 760px; margin: 0 auto; }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--blue-500);
+  background: var(--blue-50);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(22px,3.5vw,30px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--grey-900);
+  margin-bottom: 12px;
+}
+.hero-sub {
+  font-size: 15px;
+  color: var(--grey-700);
+  max-width: 600px;
+  line-height: 1.7;
+}
+
+/* ── Main container ── */
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 24px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── Step progress indicator ── */
+.progress-bar {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--white);
+  border: 1px solid var(--grey-200);
+  border-radius: var(--radius-lg);
+  padding: 16px 24px;
+  overflow-x: auto;
+}
+.prog-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  cursor: default;
+}
+.prog-dot {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--grey-100);
+  color: var(--grey-600);
+  transition: background 0.2s, color 0.2s;
+  flex-shrink: 0;
+}
+.prog-dot.active   { background: var(--blue-500); color: var(--white); }
+.prog-dot.done     { background: var(--green-500); color: var(--white); }
+.prog-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--grey-600);
+  white-space: nowrap;
+}
+.prog-label.active { color: var(--blue-500); }
+.prog-label.done   { color: var(--green-600); }
+.prog-line {
+  flex: 1;
+  min-width: 20px;
+  height: 2px;
+  background: var(--grey-200);
+  margin: 0 10px;
+}
+.prog-line.done { background: var(--green-500); }
+
+/* ── Card ── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--grey-200);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.card-header {
+  padding: 24px 28px 18px;
+  border-bottom: 1px solid var(--grey-100);
+}
+.card-header h2 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--grey-900);
+  margin-bottom: 6px;
+}
+.card-header p {
+  font-size: 14px;
+  color: var(--grey-700);
+  line-height: 1.65;
+  max-width: 620px;
+}
+.card-body { padding: 24px 28px; }
+
+/* ── Platform rating block ── */
+.platform-block {
+  border: 1px solid var(--grey-200);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  margin-bottom: 16px;
+  transition: box-shadow 0.15s;
+}
+.platform-block:last-child { margin-bottom: 0; }
+.platform-block:hover { box-shadow: var(--shadow-1); }
+.platform-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.platform-icon {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.icon-tiktok    { background: #010101; }
+.icon-instagram { background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
+.icon-shopee    { background: #ee4d2d; }
+.icon-whatsapp  { background: #25d366; }
+.platform-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--grey-900);
+}
+.platform-code {
+  font-size: 12px;
+  color: var(--grey-600);
+}
+
+/* ── Criterion row ── */
+.criterion-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.criterion-row:last-child { margin-bottom: 0; }
+.crit-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--grey-900);
+  margin-bottom: 2px;
+}
+.crit-hint {
+  font-size: 12px;
+  color: var(--grey-600);
+}
+.crit-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.star-group {
+  display: flex;
+  gap: 4px;
+}
+.star-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 3px;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--grey-200);
+  transition: color 0.1s, transform 0.1s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.star-btn:hover,
+.star-btn.lit { color: var(--yellow-500); transform: scale(1.1); }
+.star-btn:focus-visible { outline: 2px solid var(--blue-500); border-radius: 4px; }
+.score-badge {
+  min-width: 34px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--grey-900);
+  background: var(--grey-100);
+  border-radius: var(--radius-sm);
+  padding: 3px 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Importance slider block (target) ── */
+.importance-block {
+  border: 1px solid var(--grey-200);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  margin-bottom: 16px;
+}
+.importance-block:last-child { margin-bottom: 0; }
+.imp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 4px;
+}
+.imp-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--grey-900);
+}
+.imp-hint {
+  font-size: 12px;
+  color: var(--grey-600);
+  margin-bottom: 10px;
+}
+.imp-slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 6px;
+  border-radius: 4px;
+  background: var(--grey-200);
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--blue-500);
+  cursor: pointer;
+  box-shadow: var(--shadow-1);
+  transition: background 0.15s;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--blue-500);
+  border: none;
+  cursor: pointer;
+}
+input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(26,115,232,.25);
+}
+.range-val {
+  min-width: 28px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--blue-500);
+  font-variant-numeric: tabular-nums;
+}
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--grey-600);
+  margin-top: 4px;
+  padding: 0 2px;
+}
+
+/* ── Section divider label ── */
+.group-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--grey-600);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--grey-100);
+}
+
+/* ── Buttons ── */
+.btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.btn-primary { background: var(--blue-500); color: var(--white); }
+.btn-primary:hover { background: var(--blue-600); box-shadow: var(--shadow-1); }
+.btn-outline { background: var(--white); color: var(--blue-500); border: 1px solid var(--grey-200); }
+.btn-outline:hover { background: var(--blue-50); box-shadow: var(--shadow-1); }
+.btn:focus-visible { outline: 2px solid var(--blue-500); outline-offset: 2px; }
+
+/* ── Result section ── */
+#resultSection { display: none; }
+
+.result-winner {
+  background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
+  border-radius: var(--radius-lg);
+  padding: 28px 28px 24px;
+  color: var(--white);
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+.winner-icon {
+  font-size: 44px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.winner-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.85;
+  margin-bottom: 6px;
+}
+.winner-name {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+.winner-reason {
+  font-size: 14px;
+  opacity: 0.9;
+  line-height: 1.65;
+}
+.winner-score-box {
+  margin-left: auto;
+  text-align: center;
+  flex-shrink: 0;
+}
+.winner-score-num {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+}
+.winner-score-lbl {
+  font-size: 11px;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 4px;
+}
+
+/* ── Ranking list ── */
+.ranking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.rank-item {
+  background: var(--white);
+  border: 1px solid var(--grey-200);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: box-shadow 0.15s;
+}
+.rank-item:hover { box-shadow: var(--shadow-1); }
+.rank-num {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--grey-100);
+  color: var(--grey-700);
+  font-size: 15px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.rank-num.rank-1 { background: var(--blue-500); color: var(--white); }
+.rank-num.rank-2 { background: #e8eaed; color: var(--grey-700); }
+.rank-num.rank-3 { background: #fef3c7; color: #92400e; }
+.rank-platform-icon {
+  font-size: 26px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.rank-info { flex: 1; min-width: 0; }
+.rank-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--grey-900);
+  margin-bottom: 2px;
+}
+.rank-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+.mini-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--grey-600);
+}
+.mini-bar-label { min-width: 70px; }
+.mini-bar-track {
+  flex: 1;
+  height: 6px;
+  background: var(--grey-100);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.mini-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--blue-500);
+  transition: width 0.5s ease;
+}
+.mini-bar-fill.nsf { background: var(--green-500); }
+.mini-bar-val {
+  min-width: 28px;
+  text-align: right;
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--grey-700);
+}
+.rank-score-box {
+  text-align: center;
+  flex-shrink: 0;
+}
+.rank-score {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--grey-900);
+  line-height: 1;
+}
+.rank-item.rank-1 .rank-score { color: var(--blue-500); }
+.rank-score-lbl {
+  font-size: 11px;
+  color: var(--grey-600);
+  margin-top: 3px;
+}
+.status-chip {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-top: 6px;
+}
+.chip-best { background: var(--blue-50);  color: var(--blue-600); }
+.chip-good { background: var(--green-50); color: var(--green-600); }
+.chip-low  { background: var(--red-50);   color: var(--red-500); }
+
+/* ── Info note ── */
+.info-note {
+  background: var(--blue-50);
+  border-left: 3px solid var(--blue-500);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--grey-700);
+  line-height: 1.65;
+  margin-top: 20px;
+}
+.info-note strong { color: var(--grey-900); }
+
+/* ── Recalc button area ── */
+.recalc-wrap {
+  text-align: center;
+  padding-top: 8px;
+}
+
+/* ── Footer ── */
+footer {
+  background: var(--white);
+  border-top: 1px solid var(--grey-200);
+}
+.footer-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  font-size: 12px;
+  color: var(--grey-600);
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .hero { padding: 28px 16px 24px; }
+  main  { padding: 20px 16px 60px; gap: 18px; }
+  .card-header, .card-body { padding: 18px 16px; }
+  .progress-bar { padding: 14px 16px; gap: 0; }
+  .prog-label { display: none; }
+  .result-winner { flex-wrap: wrap; }
+  .winner-score-box { margin-left: 0; }
+  .platform-block, .importance-block { padding: 16px; }
+  .criterion-row { grid-template-columns: 1fr; }
+  .crit-right { justify-content: flex-start; }
+  .rank-bars { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26C17.81 13.47 19 11.38 19 9c0-3.87-3.13-7-7-7z" fill="#1a73e8"/>
+        <path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1z" fill="#1a73e8"/>
+      </svg>
+      <span class="brand-name">SPK Digital Marketing</span>
+    </a>
+    <div class="topbar-divider" aria-hidden="true"></div>
+    <span class="topbar-tagline">Ayam Geprek Bakar Pitoe Limolas</span>
+  </div>
+</div>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+      </svg>
+      Sistem Pendukung Keputusan
+    </div>
+    <h1>Platform mana yang paling cocok<br>untuk usaha Anda?</h1>
+    <p class="hero-sub">
+      Nilai setiap platform digital berdasarkan kebutuhan usaha Anda. Sistem akan menghitung dan memberikan rekomendasi terbaik secara otomatis.
+    </p>
+  </div>
+</div>
+
+<main>
+
+  <!-- Progress indicator -->
+  <div class="progress-bar" id="progressBar" aria-label="Langkah pengisian">
+    <div class="prog-step">
+      <div class="prog-dot active" id="dot1">1</div>
+      <span class="prog-label active" id="lbl1">Nilai Platform</span>
+    </div>
+    <div class="prog-line" id="line1"></div>
+    <div class="prog-step">
+      <div class="prog-dot" id="dot2">2</div>
+      <span class="prog-label" id="lbl2">Prioritas Anda</span>
+    </div>
+    <div class="prog-line" id="line2"></div>
+    <div class="prog-step">
+      <div class="prog-dot" id="dot3">3</div>
+      <span class="prog-label" id="lbl3">Hasil &amp; Rekomendasi</span>
+    </div>
+  </div>
+
+  <!-- ── STEP 1: Platform Rating ── -->
+  <div id="step1" class="card">
+    <div class="card-header">
+      <h2>Langkah 1 — Beri Nilai Setiap Platform</h2>
+      <p>Nilai setiap platform dari <strong>1 bintang (sangat kurang)</strong> hingga <strong>5 bintang (sangat baik)</strong> berdasarkan pengalaman atau pengetahuan Anda.</p>
+    </div>
+    <div class="card-body" id="step1Body">
+      <!-- filled by JS -->
+    </div>
+  </div>
+
+  <!-- ── STEP 2: Target / Priority ── -->
+  <div id="step2" class="card">
+    <div class="card-header">
+      <h2>Langkah 2 — Tentukan Standar Ideal Anda</h2>
+      <p>Geser slider untuk menentukan seberapa penting setiap aspek bagi usaha Anda. Nilai <strong>5 = harus sangat baik</strong>, nilai <strong>3 = cukup</strong>.</p>
+    </div>
+    <div class="card-body" id="step2Body">
+      <!-- filled by JS -->
+    </div>
+  </div>
+
+  <!-- ── STEP 3: Result ── -->
+  <div id="resultSection">
+    <div class="card">
+      <div class="card-header">
+        <h2>Hasil Rekomendasi</h2>
+        <p>Berdasarkan penilaian Anda, berikut urutan platform yang paling sesuai untuk usaha Anda.</p>
+      </div>
+      <div class="card-body">
+        <!-- Winner highlight -->
+        <div class="result-winner" id="winnerBox"></div>
+
+        <!-- Ranking list -->
+        <div class="group-label">Peringkat Lengkap</div>
+        <div class="ranking-list" id="rankingList"></div>
+
+        <div class="info-note">
+          <strong>Bagaimana skor dihitung?</strong> Sistem membandingkan nilai Anda dengan standar ideal menggunakan metode Profile Matching. Platform dengan nilai paling mendekati atau melebihi standar ideal di aspek-aspek penting mendapatkan skor tertinggi.
+        </div>
+
+        <div class="recalc-wrap">
+          <div class="btn-row" style="justify-content:center; margin-top:16px;">
+            <button class="btn btn-outline" id="editBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+              Ubah Penilaian
+            </button>
+            <button class="btn btn-outline" id="resetBtn2">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0012 4C7.58 4 4.01 7.58 4.01 12S7.58 20 12 20c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+              Mulai Ulang
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA area (shown before result) -->
+  <div id="ctaArea">
+    <div style="text-align:center; padding: 8px 0;">
+      <button class="btn btn-primary" id="calcBtn" style="font-size:15px; padding:12px 32px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        Lihat Rekomendasi
+      </button>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    Berdasarkan: Utami, P.I.L., Putra, N.S., Feizia, Z. — "SPK Pemilihan Platform Digital Marketing Bagi UMKM Ayam Geprek Bakar Pitoe Limolas Menggunakan Metode Profile Matching", JUTIF, 2026.
+  </div>
+</footer>
+
+<script>
+(function () {
+
+  /* ── Data ── */
+  const CRITERIA = [
+    { key: 'C1', label: 'Jangkauan Pelanggan',    hint: 'Seberapa luas platform ini bisa menjangkau calon pembeli baru?',        type: 'core' },
+    { key: 'C2', label: 'Kemudahan Pemesanan',    hint: 'Seberapa mudah pelanggan memesan langsung dari platform ini?',          type: 'core' },
+    { key: 'C3', label: 'Fitur Video & Konten',   hint: 'Seberapa baik platform ini mendukung promosi lewat video atau foto?',   type: 'core' },
+    { key: 'C4', label: 'Kemudahan Operasional',  hint: 'Seberapa mudah mengelola toko/akun di platform ini sehari-hari?',      type: 'sec'  },
+    { key: 'C5', label: 'Promo & Diskon',         hint: 'Seberapa baik platform mendukung program promo dan diskon?',           type: 'sec'  },
+  ];
+
+  const PLATFORMS = [
+    { code: 'A1', name: 'TikTok',              emoji: '🎵', iconClass: 'icon-tiktok'    },
+    { code: 'A2', name: 'Instagram',           emoji: '📸', iconClass: 'icon-instagram' },
+    { code: 'A3', name: 'ShopeeFood / GoFood', emoji: '🍱', iconClass: 'icon-shopee'    },
+    { code: 'A4', name: 'WhatsApp Business',   emoji: '💬', iconClass: 'icon-whatsapp'  },
+  ];
+
+  const DEFAULT_VALS = {
+    A1: { C1:5, C2:5, C3:5, C4:2, C5:4 },
+    A2: { C1:5, C2:4, C3:5, C4:4, C5:3 },
+    A3: { C1:4, C2:5, C3:2, C4:3, C5:5 },
+    A4: { C1:2, C2:2, C3:1, C4:5, C5:2 },
+  };
+  const DEFAULT_TARGET = { C1:5, C2:5, C3:4, C4:4, C5:4 };
+
+  let ratings = JSON.parse(JSON.stringify(DEFAULT_VALS));
+  let target  = JSON.parse(JSON.stringify(DEFAULT_TARGET));
+
+  /* ── Calc helpers ── */
+  function gapToWeight(gap) {
+    const map = { '0':5.00, '1':4.50, '-1':4.00, '2':3.50, '-2':3.00, '3':2.50, '-3':2.00, '4':1.50, '-4':1.00 };
+    if (String(gap) in map) return map[String(gap)];
+    return gap > 4 ? 1.00 : 5.00;
+  }
+  function compute() {
+    return PLATFORMS.map(p => {
+      const w = {};
+      CRITERIA.forEach(c => {
+        const gap = ratings[p.code][c.key] - target[c.key];
+        w[c.key] = gapToWeight(gap);
+      });
+      const ncf = (w.C1 + w.C2 + w.C3) / 3;
+      const nsf = (w.C4 + w.C5) / 2;
+      const total = 0.6 * ncf + 0.4 * nsf;
+      return { platform: p, ncf, nsf, total };
+    }).sort((a, b) => b.total - a.total).map((r, idx, arr) => {
+      let rank = idx + 1;
+      if (idx > 0 && arr[idx-1].total === r.total) rank = arr[idx-1].rank;
+      r.rank = rank;
+      return r;
+    });
+  }
+  function fmt(n) { return n.toFixed(2); }
+
+  /* ── Build Step 1 ── */
+  function buildStep1() {
+    const body = document.getElementById('step1Body');
+    body.innerHTML = '';
+
+    PLATFORMS.forEach(p => {
+      const block = document.createElement('div');
+      block.className = 'platform-block';
+
+      let html = `
+        <div class="platform-name">
+          <div class="platform-icon ${p.iconClass}" aria-hidden="true">${p.emoji}</div>
+          <div>
+            <div class="platform-title">${p.name}</div>
+            <div class="platform-code">${p.code}</div>
+          </div>
+        </div>
+      `;
+
+      CRITERIA.forEach(c => {
+        const val = ratings[p.code][c.key];
+        html += `
+          <div class="criterion-row">
+            <div>
+              <div class="crit-label">${c.label}</div>
+              <div class="crit-hint">${c.hint}</div>
+            </div>
+            <div class="crit-right">
+              <div class="star-group" role="group" aria-label="${c.label} untuk ${p.name}">
+                ${[1,2,3,4,5].map(s => `
+                  <button class="star-btn ${s <= val ? 'lit' : ''}"
+                    data-platform="${p.code}" data-crit="${c.key}" data-val="${s}"
+                    aria-label="${s} bintang" title="${s} bintang">★</button>
+                `).join('')}
+              </div>
+              <div class="score-badge" id="badge-${p.code}-${c.key}">${val}</div>
+            </div>
+          </div>
+        `;
+      });
+
+      block.innerHTML = html;
+      body.appendChild(block);
+    });
+
+    // Star click handlers
+    body.querySelectorAll('.star-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        const { platform, crit, val } = this.dataset;
+        ratings[platform][crit] = parseInt(val);
+        updateStars(platform, crit, parseInt(val));
+      });
+    });
+  }
+
+  function updateStars(platform, crit, val) {
+    document.querySelectorAll(`.star-btn[data-platform="${platform}"][data-crit="${crit}"]`)
+      .forEach(btn => {
+        btn.classList.toggle('lit', parseInt(btn.dataset.val) <= val);
+      });
+    const badge = document.getElementById(`badge-${platform}-${crit}`);
+    if (badge) badge.textContent = val;
+  }
+
+  /* ── Build Step 2 ── */
+  function buildStep2() {
+    const body = document.getElementById('step2Body');
+    body.innerHTML = `<p class="group-label">Standar minimum ideal untuk setiap aspek</p>`;
+
+    CRITERIA.forEach(c => {
+      const val = target[c.key];
+      const typeLabel = c.type === 'core' ? 'Aspek Utama' : 'Aspek Pendukung';
+      const typeColor = c.type === 'core' ? 'color:var(--blue-500)' : 'color:var(--green-600)';
+      const block = document.createElement('div');
+      block.className = 'importance-block';
+      block.innerHTML = `
+        <div class="imp-row">
+          <div>
+            <div class="imp-label">${c.label}</div>
+          </div>
+          <span style="font-size:11px;font-weight:600;${typeColor}">${typeLabel}</span>
+        </div>
+        <div class="imp-hint">${c.hint}</div>
+        <div class="imp-slider-wrap">
+          <span style="font-size:12px;color:var(--grey-600);">Cukup</span>
+          <input type="range" min="1" max="5" step="1" value="${val}"
+            id="range-${c.key}" aria-label="Standar ideal ${c.label}">
+          <span style="font-size:12px;color:var(--grey-600);">Wajib terbaik</span>
+          <div class="range-val" id="rval-${c.key}">${val}</div>
+        </div>
+        <div class="range-labels">
+          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+        </div>
+      `;
+      body.appendChild(block);
+
+      const slider = block.querySelector(`#range-${c.key}`);
+      const valEl  = block.querySelector(`#rval-${c.key}`);
+      slider.addEventListener('input', function () {
+        target[c.key] = parseInt(this.value);
+        valEl.textContent = this.value;
+      });
+    });
+  }
+
+  /* ── Render Results ── */
+  function renderResults() {
+    const results = compute();
+    const winner  = results[0];
+
+    // Winner box
+    const winnerBox = document.getElementById('winnerBox');
+    winnerBox.innerHTML = `
+      <div class="winner-icon">${winner.platform.emoji}</div>
+      <div style="flex:1;">
+        <div class="winner-label">✓ Rekomendasi Terbaik</div>
+        <div class="winner-name">${winner.platform.name}</div>
+        <div class="winner-reason">Platform ini paling sesuai dengan standar ideal yang Anda tetapkan — unggul terutama pada aspek utama (${fmt(winner.ncf)}) dan pendukung (${fmt(winner.nsf)}).</div>
+      </div>
+      <div class="winner-score-box">
+        <div class="winner-score-num">${fmt(winner.total)}</div>
+        <div class="winner-score-lbl">Nilai Total</div>
+      </div>
+    `;
+
+    // Ranking list
+    const list = document.getElementById('rankingList');
+    list.innerHTML = '';
+    const maxScore = 5;
+    results.forEach(r => {
+      const item = document.createElement('div');
+      item.className = `rank-item${r.rank === 1 ? ' rank-1' : ''}`;
+
+      let chipClass, chipLabel;
+      if      (r.rank === 1)       { chipClass = 'chip-best'; chipLabel = '⭐ Direkomendasikan'; }
+      else if (r.total >= 3.5)     { chipClass = 'chip-good'; chipLabel = '👍 Pertimbangkan'; }
+      else                         { chipClass = 'chip-low';  chipLabel = '⚠ Kurang Sesuai'; }
+
+      const numClass = r.rank <= 3
+        ? ` rank-${r.rank}`
+        : '';
+
+      item.innerHTML = `
+        <div class="rank-num${numClass}">${r.rank}</div>
+        <div class="rank-platform-icon">${r.platform.emoji}</div>
+        <div class="rank-info">
+          <div class="rank-name">${r.platform.name}</div>
+          <div class="rank-bars">
+            <div class="mini-bar-row">
+              <span class="mini-bar-label">Aspek Utama</span>
+              <div class="mini-bar-track"><div class="mini-bar-fill" style="width:${(r.ncf/maxScore)*100}%"></div></div>
+              <span class="mini-bar-val">${fmt(r.ncf)}</span>
+            </div>
+            <div class="mini-bar-row">
+              <span class="mini-bar-label">Aspek Pendukung</span>
+              <div class="mini-bar-track"><div class="mini-bar-fill nsf" style="width:${(r.nsf/maxScore)*100}%"></div></div>
+              <span class="mini-bar-val">${fmt(r.nsf)}</span>
+            </div>
+          </div>
+          <span class="status-chip ${chipClass}">${chipLabel}</span>
+        </div>
+        <div class="rank-score-box">
+          <div class="rank-score">${fmt(r.total)}</div>
+          <div class="rank-score-lbl">Skor</div>
+        </div>
+      `;
+      list.appendChild(item);
+    });
+  }
+
+  /* ── Progress bar update ── */
+  function setProgress(step) {
+    // dots: 1, 2, 3
+    [1, 2, 3].forEach(i => {
+      const dot = document.getElementById(`dot${i}`);
+      const lbl = document.getElementById(`lbl${i}`);
+      dot.classList.remove('active', 'done');
+      lbl.classList.remove('active', 'done');
+      if (i < step)       { dot.classList.add('done');   lbl.classList.add('done');   }
+      else if (i === step) { dot.classList.add('active'); lbl.classList.add('active'); }
+    });
+    [1, 2].forEach(i => {
+      const line = document.getElementById(`line${i}`);
+      line.classList.toggle('done', i < step);
+    });
+  }
+
+  /* ── Show result ── */
+  function showResult() {
+    renderResults();
+    document.getElementById('resultSection').style.display = 'block';
+    document.getElementById('ctaArea').style.display = 'none';
+    setProgress(3);
+    document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ── Reset ── */
+  function resetAll() {
+    ratings = JSON.parse(JSON.stringify(DEFAULT_VALS));
+    target  = JSON.parse(JSON.stringify(DEFAULT_TARGET));
+    buildStep1();
+    buildStep2();
+    document.getElementById('resultSection').style.display = 'none';
+    document.getElementById('ctaArea').style.display = 'block';
+    setProgress(1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ── Event listeners ── */
+  document.getElementById('calcBtn').addEventListener('click', showResult);
+  document.getElementById('editBtn').addEventListener('click', () => {
+    document.getElementById('resultSection').style.display = 'none';
+    document.getElementById('ctaArea').style.display = 'block';
+    setProgress(2);
+    document.getElementById('step1').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.getElementById('resetBtn2').addEventListener('click', resetAll);
+
+  /* ── Init ── */
+  buildStep1();
+  buildStep2();
+  setProgress(1);
+
+})();
+</script>
+</body>
+</html>
